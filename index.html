@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Portrait Professionnel</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+            padding: 25px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-left: 6px solid;
+        }
+        
+        .section.pink {
+            border-color: #ff6b6b;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        }
+        
+        .section.blue {
+            border-color: #48dbfb;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        .section.green {
+            border-color: #1dd1a1;
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+        }
+        
+        .section.purple {
+            border-color: #764ba2;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        }
+        
+        .section.orange {
+            border-color: #ff9ff3;
+            background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%);
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95em;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .stars {
+            margin-bottom: 20px;
+        }
+        
+        .star-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+        
+        .star-label {
+            flex: 1;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .star {
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #ddd;
+            transition: color 0.2s;
+        }
+        
+        .star:hover, .star.active {
+            color: #feca57;
+        }
+        
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkbox-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .footer-text {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        .print-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 Mon Portrait Professionnel 🌟</h1>
+            <p class="subtitle">CAP AEPE - Accompagnant Éducatif Petite Enfance</p>
+        </div>
+
+        <div class="section pink">
+            <h2 class="section-title"><span class="emoji">👤</span>Mes informations</h2>
+            <div class="input-group">
+                <label>Prénom et Nom :</label>
+                <input type="text" placeholder="Écrivez votre prénom et nom">
+            </div>
+            <div class="input-group">
+                <label>Date :</label>
+                <input type="text" placeholder="Aujourd'hui, nous sommes le...">
+            </div>
+        </div>
+
+        <div class="section blue">
+            <h2 class="section-title"><span class="emoji">📚</span>Mon parcours</h2>
+            <div class="input-group">
+                <label>Mes expériences avec les enfants (stages, jobs, bénévolat, babysitting...) :</label>
+                <textarea placeholder="Exemple : Stage en crèche de 8 semaines, garde d'enfants le mercredi..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Mes formations et diplômes :</label>
+                <textarea placeholder="Exemple : CAP AEPE en cours, PSC1, BAFA..."></textarea>
+            </div>
+        </div>
+
+        <div class="section green">
+            <h2 class="section-title"><span class="emoji">💪</span>Mes qualités pour travailler avec les enfants</h2>
+            <div class="input-group">
+                <label>Mes 5 principales qualités :</label>
+                <textarea placeholder="Exemple : Patiente, créative, à l'écoute, dynamique, organisée..."></textarea>
+            </div>
+        </div>
+
+        <div class="section purple">
+            <h2 class="section-title"><span class="emoji">⭐</span>Mes compétences techniques</h2>
+            <div class="checklist">
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Soins d'hygiène</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Préparation des repas</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Activités d'éveil</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Sécurité des enfants</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Communication parents</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Gestes de 1ers secours</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Entretien des locaux</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox">
+                    <span>Accompagnement du jeu</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="section orange">
+            <h2 class="section-title"><span class="emoji">🎯</span>Mon projet professionnel</h2>
+            <div class="input-group">
+                <label>Le métier que je vise :</label>
+                <textarea placeholder="Exemple : Auxiliaire de crèche, ATSEM, assistante maternelle..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Dans quel type de structure ? (crèche, école, domicile, centre de loisirs...)</label>
+                <textarea placeholder="Écrivez le type de structure qui vous intéresse..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Pourquoi ce métier m'attire ?</label>
+                <textarea placeholder="Ce qui me motive, ce que j'aime dans le travail avec les enfants..."></textarea>
+            </div>
+        </div>
+
+        <div class="section pink">
+            <h2 class="section-title"><span class="emoji">🚀</span>Mes points forts et axes d'amélioration</h2>
+            <div class="input-group">
+                <label>Ce que je fais déjà très bien :</label>
+                <textarea placeholder="Mes forces, ce dont je suis fier(e)..."></textarea>
+            </div>
+            <div class="input-group">
+                <label>Ce que je veux améliorer :</label>
+                <textarea placeholder="Compétences à développer, formations à suivre..."></textarea>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="footer-text">✨ Je suis prêt(e) à valoriser mes compétences ! ✨</p>
+            <button class="print-btn" onclick="window.print()">🖨️ Imprimer ma fiche</button>
+        </div>
+    </div>
+
+    <script>
+        // Gestion des étoiles de notation (si vous voulez l'ajouter)
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', function() {
+                const parent = this.parentElement;
+                const stars = parent.querySelectorAll('.star');
+                const index = Array.from(stars).indexOf(this);
+                
+                stars.forEach((s, i) => {
+                    if (i <= index) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
